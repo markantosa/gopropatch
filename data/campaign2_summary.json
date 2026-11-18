@@ -1,0 +1,20 @@
+{
+ "best": {
+  "loc": 1,
+  "L": 14.0,
+  "W": 20.0,
+  "feed_x": 4.0,
+  "gap": 1.0,
+  "gap_in": 1.0,
+  "t_water": 0.01,
+  "dx": 4.0,
+  "dy": 0.0,
+  "water_pad": 15.0,
+  "plate": 0.0,
+  "plate_zc": -17.0,
+  "build": 0.0,
+  "case": 2.0
+ },
+ "skipped": [],
+ "elapsed_min": 19.2
+}

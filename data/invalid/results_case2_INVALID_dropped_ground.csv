@@ -1,0 +1,2 @@
+case,loc,L,feed_x,gap,gap_in,t_water,dx,dy,S21_dB,S11_dB,S22_dB,mesh_cells,runtime_s
+c2_L14_fx4_g2_w0p01_dx4_dy0_zm17,1,14.0,4.0,2.0,1.0,0.01,4.0,0.0,-36.94,-3.65,,437060,151

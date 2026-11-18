@@ -1,0 +1,40 @@
+# ---- Python / tooling ----
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.vscode/
+
+# ---- Solver scratch (large; the scripts write it outside the repo by default) ----
+runs/
+*.h5
+
+# ---- Generated inputs of the Word-report builders (the .js builders themselves are kept) ----
+report/_build*/*.jpg
+report/_build*/*.png
+report/_build*/*.json
+
+# =====================================================================
+# NEEDS CLEARANCE BEFORE PUBLISHING (delete a line to include that item)
+# =====================================================================
+# Third-party FCC filing images. The antenna-drawing and radiation-pattern slides carry a
+# "GoPro Confidential" footer; the SAR page carries a test-lab copyright notice.
+# Anyone can fetch them from FCC ID CNF-CPSS1 on fccid.io / fcc.gov.
+gopro case measurements/FCC*.png
+docs/img/fcc_*.png
+
+# The Word reports embed the FCC images above, so they are kept out too.
+report/*.docx
+report/archive/*.docx
+
+# ---- Built Android APKs (82-105 MB each, over GitHub's 100 MB file limit): publish via GitHub Releases instead ----
+apk/
+*.apk
+
+# Word lock/temp files
+~$*
+
+# The concise PDF embeds the FCC SAR and antenna-drawing figures (Fig. 1a, 1b), like the Word reports
+report/*.pdf
+!report/patch_stencil_v2.pdf

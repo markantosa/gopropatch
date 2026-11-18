@@ -1,0 +1,28 @@
+ ---------------------------------------------------------------------- 
+ | openEMS 64bit -- version v0.37.0
+ | (C) 2010-2026 Thorsten Liebig <thorsten.liebig@gmx.de>  GPL license
+ ---------------------------------------------------------------------- 
+	Used external libraries:
+		CSXCAD -- Version: v0.7.0
+		hdf5   -- Version: 2.2.0
+		          compiled against: HDF5 library version: 2.2.0
+		tinyxml -- compiled against: 2.6.2
+		fparser
+		boost  -- compiled against: 1_91
+		vtk -- Version: 9.3.20231030
+		       compiled against: 9.3.20231030
+
+Create FDTD operator (compressed SSE + multi-threading)
+Operator::CalcGaussianPulsExcitation: Requested excitation pusle would be 16775 timesteps or 8.18557e-09 s long. Cutting to max number of timesteps!
+FDTD simulation size: 66x73x83 --> 399894 FDTD cells 
+FDTD timestep is: 4.87963e-13 s; Nyquist rate: 367 timesteps @2.79201e+09 Hz
+Excitation signal length is: 15000 timesteps (7.31944e-09s)
+Max. number of timesteps: 15000 ( --> 1 * Excitation signal length)
+openEMS::SetupFDTD: Warning, max. number of timesteps is smaller than three times the excitation. 
+	You may want to choose a higher number of max. timesteps... 
+Create FDTD engine (compressed SSE + multi-threading)
+Running FDTD engine... this may take a while... grab a cup of coffee?!?
+[@        7s] Timestep:          182 || Speed:    9.2 MC/s (4.367e-02 s/TS) || Energy: ~1.86e-23 (- 0.00dB)
+[@       12s] Timestep:          364 || Speed:   16.9 MC/s (2.367e-02 s/TS) || Energy: ~9.43e-23 (- 0.00dB)
+[@       16s] Timestep:          637 || Speed:   24.7 MC/s (1.622e-02 s/TS) || Energy: ~1.78e-22 (- 0.00dB)
+[@       20s] Timestep:          910 || Speed:   26.5 MC/s (1.508e-02 s/TS) || Energy: ~1.29e-21 (- 0.00dB)

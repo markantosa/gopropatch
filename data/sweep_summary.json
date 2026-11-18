@@ -1,0 +1,16 @@
+{
+ "best": {
+  "loc": 1,
+  "L": 13.0,
+  "W": 20.0,
+  "feed_x": 4.0,
+  "gap": 1.0,
+  "gap_in": 1.0,
+  "t_water": 0.01,
+  "dx": 0.0,
+  "dy": 0.0,
+  "water_pad": 15.0
+ },
+ "skipped": [],
+ "elapsed_min": 93.3
+}
