@@ -1,5 +1,7 @@
 # Constraints and considerations
 
+> **Update 2026-11-20:** with the waterproof housing on, the first pool test gave **no connection**; with the housing off (coupler on the camera's own wall, PTFE tape + duct tape for sealing) it **works**. The Hero 13 is waterproof by itself, so sections 2 (housing geometry: button, frame, ribs, latch) and the housing-based gap figures describe a configuration that is no longer used underwater. Sections 1, 3 (trends), 4 and 5 still apply; the real gap is now tape, not 5 mm of housing. See [SESSION_2026-11-20.md](SESSION_2026-11-20.md).
+
 Everything known so far that affects the design, grouped by topic. Each item says where it comes from (**user**, **FCC/SAR**, **simulation**, or **reasoning** = the assistant's engineering judgement, not measured or simulated) and whether it is **open**. The user is preparing detailed measurements; update this file when they arrive.
 
 ## 1. The camera and its antenna

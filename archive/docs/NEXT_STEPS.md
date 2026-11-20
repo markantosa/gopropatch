@@ -1,5 +1,7 @@
 # Next steps
 
+> **Update 2026-11-20:** the first pool test worked once the waterproof housing was taken off (no connection with it on). The housing is not needed underwater, so the housing-related decisions below (button, ribs, frame, 5 mm stand-off) are now mostly moot. Current open items: record link numbers (depth, RSSI or bitrate, cable), a range test, optionally simulate the bare camera and compare, check the tape seal after dives, the write-up. See [SESSION_2026-11-20.md](SESSION_2026-11-20.md). The older plan below is kept for the record.
+
 Plan for the next session. **No solver run starts until the user says go.**
 
 ## 1. What the user is bringing
