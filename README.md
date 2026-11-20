@@ -28,7 +28,13 @@ You need: FR4 board (21 x 26 mm piece, one copper side, no holes or milled chann
 | Orientation | Copper ground faces the water, patch on the face toward the camera wall |
 | Position | On the camera's right wall (the wall with the antenna), 7.3 to 20.3 mm below the camera top; start about 4 mm toward the lens from the plate centre |
 
-Two ways to connect the coax: [Build A](docs/builds/BUILD_A_EDGE_SMA.md) (edge-launch SMA, design only, not built) and [Build B](docs/builds/BUILD_B_DIRECT_SOLDER.md) (coax soldered directly, **built and tested**, with the lessons learned). Check with a multimeter: patch to ground about 0 ohm, feed to ground open.
+![Full cable: surface SMA end (left), subsea patch end (right)](docs/img/builds/v2_full_cable.jpg)
+
+| Subsea end: patch in a 3D-printed holder | Surface end: SMA board with an external Wi-Fi antenna |
+|---|---|
+| ![Patch end](docs/img/builds/v2_patch_end_closed.jpg) | ![SMA end with antenna](docs/img/builds/v2_sma_end_with_antenna.jpg) |
+
+Two ways to connect the coax: [Build A](docs/builds/BUILD_A_EDGE_SMA.md) (edge-launch SMA; first prototype, bucket-tested, superseded) and [Build B](docs/builds/BUILD_B_DIRECT_SOLDER.md) (coax soldered directly, **built and tested**, with the lessons learned). Check with a multimeter: patch to ground about 0 ohm, feed to ground open.
 
 Waterproofing used in the test: putty at the cable exit, 5 layers of PTFE tape around the coupler, 2 layers of duct tape holding it on the camera. The camera needs no housing. Keep the gap between patch and camera dry: the simulation says a 0.5 mm water film costs about 9 dB.
 
@@ -65,6 +71,7 @@ touchstone/       one .s2p per simulated case
 logs/             solver logs
 plots/            result and model figures
 tools/windows-viewer/   live-preview app for the camera (Python, Qt, VLC)
+report/           make_report.py builds the Word report from archive/reports/ (output .docx/.pdf not tracked: embeds FCC images)
 gopro case measurements/   the author's photos of the housing
 archive/          superseded or invalid material, kept for the record (see archive/README.md)
 ```

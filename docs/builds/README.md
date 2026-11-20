@@ -8,7 +8,7 @@ Both builds use the **same patch, board and placement** (14 x 20 mm patch, 21 x 
 | Detachable | Yes | No |
 | Extra parts | Edge-launch SMA, SMA cable | Coax only |
 | Main risk | Connector bulk and height on the housing side; needs a clean straight edge | Heat damage to the board; a weak joint at the cable; water ingress at the joint |
-| Status | Design only, not built | **Built** (first sample); **pool-tested 2026-11-20: works on the bare camera, no connection through the housing** |
+| Status | Built once (bucket-tested, bare board); superseded by Build B | **Built** (first sample); **pool-tested 2026-11-20: works on the bare camera, no connection through the housing** |
 | Guide | [BUILD_A_EDGE_SMA.md](BUILD_A_EDGE_SMA.md) | [BUILD_B_DIRECT_SOLDER.md](BUILD_B_DIRECT_SOLDER.md) |
 
 No S11, RSSI or range measurements have been taken on either build yet. Build B has had one functional pool test (see [FIELD_TEST_2026-11-20.md](../FIELD_TEST_2026-11-20.md)): the link worked with the housing off and failed with it on.

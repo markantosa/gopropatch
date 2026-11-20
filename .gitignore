@@ -43,3 +43,7 @@ tools/windows-viewer/build/
 tools/windows-viewer/dist/
 tools/windows-viewer/*.spec
 tools/windows-viewer/.pytest_cache/
+
+# Current report embeds the FCC figures (built by report/make_report.py)
+report/*.docx
+report/*.pdf

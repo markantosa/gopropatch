@@ -2,7 +2,7 @@
 
 Live preview from a GoPro HERO13 Black over its **2.4 GHz** Wi-Fi, for testing the patch coupler in this repo. It is a Windows port of the Android app: it wakes the camera's Wi-Fi over Bluetooth LE, joins it, starts the preview and keeps it alive, and shows the video with Wi-Fi signal stats. Share its window in a video call (Share > Window).
 
-> **Status: not yet tested against a real camera.** The logic is covered by unit tests and a fake-camera test (`tests/`), and the exe launches, but the Bluetooth sequence, Wi-Fi join and video have not been run on hardware. Please test and send the exported log (Export log button).
+> **Status: tested with a real HERO13 Black** (BLE wake, Wi-Fi join, live preview, including through the underwater coupler in a pool). The logic is also covered by unit tests and a fake-camera test (`tests/`). If the camera has been idle for a while, the first connection is stuttery and unstable for about 1.5 minutes; it settles on its own, or press Reconnect.
 
 ## What you need
 - Windows 10/11, **64-bit VLC** installed (https://www.videolan.org), Bluetooth LE, a 2.4 GHz-capable Wi-Fi adapter.
