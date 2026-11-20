@@ -1,5 +1,5 @@
 """Shared parameters for the GoPro patch-coupler sim (units: mm, Hz).
-Values come from docs/briefs/Simulation brief GoPro underwater Wi-Fi patch coupler.md.
+Values come from archive/briefs/Simulation brief GoPro underwater Wi-Fi patch coupler.md.
 Paths: set OPENEMS_HOME (openEMS install folder, contains openEMS.exe and the DLLs) and SOLVER_TMP (scratch folder for big field dumps) to match your machine."""
 import os, sys
 os.environ.setdefault("CSXCAD_INSTALL_PATH", os.environ.get("OPENEMS_HOME", r"C:\sim\openEMS\openEMS"))
@@ -8,9 +8,9 @@ if os.path.isdir(os.environ["CSXCAD_INSTALL_PATH"]):
     os.environ["PATH"] = os.environ["CSXCAD_INSTALL_PATH"] + os.pathsep + os.environ["PATH"]
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-RUNS, TOUCH, PLOTS, REPORT = (os.path.join(ROOT, d) for d in ("runs", "touchstone", "plots", "report"))
+RUNS, TOUCH, PLOTS, STENCIL = (os.path.join(ROOT, d) for d in ("runs", "touchstone", "plots", "stencil"))
 DATA = os.path.join(ROOT, "data")
-RESULTS_CSV = os.environ.get("RESULTS_CSV", os.path.join(DATA, "results.csv"))
+RESULTS_CSV = os.environ.get("RESULTS_CSV", os.path.join(DATA, "results_case2.csv"))
 SOLVER_TMP = os.environ.get("SOLVER_TMP", r"C:\sim\openems_runs")      # big FDTD field dumps stay outside the project
 
 F0 = 2.437e9

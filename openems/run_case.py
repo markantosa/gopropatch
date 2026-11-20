@@ -1,5 +1,5 @@
-"""Run one case: python run_case.py [param=value ...]  -> touchstone/<case>.s2p + row in results.csv"""
-import config, build_model, build_case_v2, os, sys, time, csv, shutil, numpy as np
+"""Run one case: python run_case.py [param=value ...]  -> touchstone/<case>.s2p + row in data/results_case2.csv"""
+import config, build_case_v2, os, sys, time, csv, shutil, numpy as np
 
 COLS = ["case","loc","L","feed_x","gap","gap_in","t_water","dx","dy","S21_dB","S11_dB","S22_dB","mesh_cells","runtime_s"]
 
@@ -8,13 +8,13 @@ def done_cases():
     with open(config.RESULTS_CSV) as f: return {r["case"] for r in csv.DictReader(f)}
 
 def run(p, tag=""):
-    c2 = int(p.get("case", 1)) == 2                       # case=2: measured-housing model (build_case_v2)
-    name = (build_case_v2.case_name(p) if c2 else config.case_name(p)) + tag
+    if int(p.get("case", 2)) != 2: raise SystemExit("case=1 (guessed housing) is archived: see archive/campaign1/")
+    name = build_case_v2.case_name(p) + tag
     if name in done_cases(): print("skip (done):", name); return None
     sp = os.path.join(config.SOLVER_TMP, name)
     shutil.rmtree(sp, ignore_errors=True); os.makedirs(sp)
     t0 = time.time()
-    fdtd, csx, p1, p2, ncells = (build_case_v2 if c2 else build_model).build(p, sp, nrts=int(os.environ.get("NRTS", 15000)))
+    fdtd, csx, p1, p2, ncells = build_case_v2.build(p, sp, nrts=int(os.environ.get("NRTS", 15000)))
     fdtd.Run(sp, cleanup=True)
     f = np.linspace(config.F_BAND[0], config.F_BAND[1], 201)
     p1.CalcPort(sp, f); p2.CalcPort(sp, f)

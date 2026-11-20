@@ -56,8 +56,8 @@ def draw(ax, bx, by, s, detail):
     text(ax, bx + BOARD_U * s + 16, by + BOARD_V * s - 10, "CAMERA TOP", ha="center", fontsize=8, weight="bold")
 
 
-os.makedirs(config.REPORT, exist_ok=True)
-out = os.path.join(config.REPORT, "patch_stencil_v2.pdf"); pdf = PdfPages(out)
+os.makedirs(config.STENCIL, exist_ok=True)
+out = os.path.join(config.STENCIL, "patch_stencil_v2.pdf"); pdf = PdfPages(out)
 
 # ================= PAGE 1 =================
 fig, ax = page()

@@ -1,6 +1,6 @@
 """Live progress dashboard: python dashboard.py  ->  http://localhost:8765  (local only)"""
 import config, os, re, csv, json, time, http.server
-LOG = os.environ.get("DASH_LOG", os.path.join(config.ROOT, "logs", "sweep.log"))
+LOG = os.environ.get("DASH_LOG", os.path.join(config.ROOT, "logs", "campaign2_CG3.log"))
 TOTAL = int(os.environ.get("DASH_TOTAL", 23))
 T0 = time.time(); USED0 = float(os.environ.get("DASH_USED_MIN", 38)) * 60; BUDGET = float(os.environ.get("DASH_BUDGET_MIN", 120)) * 60
 PAGE = """<!doctype html><meta charset=utf-8><title>Sweep progress</title>
