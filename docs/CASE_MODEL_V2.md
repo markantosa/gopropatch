@@ -2,6 +2,8 @@
 
 Status: **built and checked against the photos; not yet simulated.** Code: `openems/build_case_v2.py` (model), `openems/render_case_v2.py` (pictures), parameters in `config.CASE2`. Campaign 1 used a guessed housing (`build_model.py`) and is unchanged.
 
+**Note 2026-11-20:** this model describes the camera *inside its housing*. In the first pool test the housing gave no connection and the bare camera worked, so the bare-camera geometry (patch directly on the camera wall) is not modelled yet. See [FIELD_TEST_2026-11-20.md](FIELD_TEST_2026-11-20.md).
+
 Pictures: [model views](img/model_case_v2_views.png), [overlay on the right-side photo](img/model_overlay_on_right_side_photo.png).
 
 ## 1. Orientation: which side is "right"? (important)

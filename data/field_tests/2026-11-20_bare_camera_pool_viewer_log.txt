@@ -1,0 +1,40 @@
+09:42:24 [USER] Reconnect pressed
+09:42:24 [HTTP] GET http://10.5.5.9:8080/gopro/camera/stream/stop
+09:42:24 [HTTP] Success: {}
+
+09:42:24 [STATE] Checking network
+09:42:24 [STATE] Joining camera Wi-Fi: fst gopro
+09:42:24 [STATE] Waiting for camera: 10.5.5.9:8080
+09:42:25 [STATE] Starting video
+09:42:25 [HTTP] GET http://10.5.5.9:8080/gopro/version
+09:42:25 [HTTP] Success: {"version" : "2.0"}
+
+09:42:25 [GOPRO] Camera version: {"version" : "2.0"}
+
+09:42:25 [HTTP] GET http://10.5.5.9:8080/gopro/camera/stream/stop
+09:42:25 [HTTP] Success: {}
+
+09:42:25 [HTTP] GET http://10.5.5.9:8080/gopro/camera/stream/start?port=8554
+09:42:25 [HTTP] Success: {}
+
+09:42:25 [HTTP] Start response: {}
+
+09:42:25 [PLAYER] play udp://@:8554 options: :network-caching=300 :clock-jitter=0 :clock-synchro=0
+09:42:25 [NET] UDP heartbeat (1) sent to 10.5.5.9:5000
+09:42:27 [STATE] Live
+09:42:30 [LINK] rssi=-49.0 (min -49 max -49) dBm signal=64.5% rx=27.1 (min 24.4) tx=23.4 (min 17) Mbps band=2.4 GHz fps=19.0 (min 0) dropped=+0 total=0
+09:42:35 [LINK] rssi=-49.0 (min -49 max -49) dBm signal=66.0% rx=19.0 (min 2) tx=19.1 (min 17) Mbps band=2.4 GHz fps=31.0 (min 28) dropped=+5 total=5
+09:42:35 [NET] UDP heartbeat (11) sent to 10.5.5.9:5000
+09:42:40 [LINK] rssi=-49.0 (min -49 max -49) dBm signal=54.6% rx=35.8 (min 8.1) tx=25.5 (min 25.5) Mbps band=2.4 GHz fps=28.8 (min 8) dropped=+0 total=5
+09:42:45 [LINK] rssi=-49.0 (min -49 max -49) dBm signal=42.0% rx=24.4 (min 24.4) tx=17.0 (min 17) Mbps band=2.4 GHz fps=25.2 (min 0) dropped=+9 total=14
+09:42:45 [NET] UDP heartbeat (21) sent to 10.5.5.9:5000
+09:42:50 [LINK] rssi=-49.0 (min -49 max -49) dBm signal=41.4% rx=19.5 (min 5.5) tx=10.2 (min 8.5) Mbps band=2.4 GHz fps=26.8 (min 20) dropped=+15 total=29
+09:42:55 [LINK] rssi=-49.0 (min -49 max -49) dBm signal=41.2% rx=25.4 (min 24.4) tx=17.0 (min 17) Mbps band=2.4 GHz fps=31.8 (min 31) dropped=+5 total=34
+09:42:55 [NET] UDP heartbeat (31) sent to 10.5.5.9:5000
+09:43:00 [LINK] rssi=-49.0 (min -49 max -49) dBm signal=42.6% rx=25.8 (min 25.8) tx=20.4 (min 17) Mbps band=2.4 GHz fps=28.2 (min 19) dropped=+11 total=45
+09:43:05 [LINK] rssi=-56.5 (min -59 max -49) dBm signal=61.0% rx=84.6 (min 25.8) tx=80.2 (min 17) Mbps band=2.4 GHz fps=15.5 (min 14) dropped=+9 total=54
+09:43:05 [NET] UDP heartbeat (41) sent to 10.5.5.9:5000
+09:43:10 [LINK] rssi=-59.0 (min -59 max -59) dBm signal=79.0% rx=143.4 (min 143.4) tx=143.4 (min 143.4) Mbps band=2.4 GHz fps=26.0 (min 14) dropped=+5 total=59
+09:43:15 [LINK] rssi=-59.0 (min -59 max -59) dBm signal=79.0% rx=143.4 (min 143.4) tx=143.4 (min 143.4) Mbps band=2.4 GHz fps=34.2 (min 32) dropped=+0 total=59
+09:43:15 [NET] UDP heartbeat (51) sent to 10.5.5.9:5000
+09:43:20 [LINK] rssi=-59.0 (min -59 max -59) dBm signal=79.0% rx=143.4 (min 143.4) tx=143.4 (min 143.4) Mbps band=2.4 GHz fps=33.4 (min 31) dropped=+0 total=59

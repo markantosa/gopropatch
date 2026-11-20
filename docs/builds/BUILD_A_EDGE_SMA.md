@@ -9,7 +9,7 @@ Status: design only (not built yet). Photos: to be added in `docs/img/builds/a_*
 - Cling film for the 1 mm gap to the housing.
 
 ## Patch and short
-Same as the main design (see `report/patch_stencil_v2.pdf`, print at 100%):
+Same as the main design (see `stencil/patch_stencil_v2.pdf`, print at 100%):
 1. Wrap one uncut piece of copper tape around the board's rear edge, onto both faces. The wrap is the short and must be continuous over the full 20 mm of the patch.
 2. On the signal side, trim to a 15 x 20 mm patch (short edge on the board edge) plus a 3 mm feed strip, centred 4 mm from the short edge, running to the board's top edge.
 3. Leave at least 1 to 2 mm clear between the strip and any grounded tape. Check with a multimeter: patch to ground about 0 ohm, feed strip to ground open.

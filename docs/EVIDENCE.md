@@ -15,6 +15,17 @@ Copies of every image the user supplied (originals are in `gopro case measuremen
 | `img/model_overlay_on_right_side_photo.png` | The model's outlines drawn on photo 3 (rotated, camera top up, lens left) | **Check** that the model matches the real housing | 3, 6 |
 | `img/model_case_v2_views.png` | Face view and two cross-sections of the model | Model description | 6 |
 
+## Pool test photos and snapshots (2026-11-20)
+
+Files in `img/builds/`, originals in `archive/field_test_originals/`. Details in [FIELD_TEST_2026-11-20.md](FIELD_TEST_2026-11-20.md).
+
+| File | Shows |
+|---|---|
+| `img/builds/v3_bare_camera_pole_side_view.jpg`, `v3_bare_camera_pole_above_pool.jpg`, `v3_bare_camera_pole_pool_surface.jpg` | Bare camera on the pole, coupler duct-taped to its right wall, cable up to the surface |
+| `img/builds/v3_bare_camera_front_lens.jpg` | Front view, live image on the camera screen |
+| `img/builds/v3_bare_camera_coupler_closeup_a.jpg`, `..._b.jpg` | Holder, red cap, putty seal at the cable exit, under PTFE and duct tape |
+| `img/builds/v3_stream_snapshot_1.png`, `v3_stream_snapshot_2.png` | Frames from the live preview received underwater by the Windows viewer |
+
 ## FCC filing screenshots (FCC ID CNF-CPSS1)
 
 | File | Shows | Key data | Report section |
