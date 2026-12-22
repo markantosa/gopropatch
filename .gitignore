@@ -55,3 +55,7 @@ report/*.pdf
 personal/
 # Hand-over bundle (APK, exe, source zip, test data zip): large and for the author only.
 handover/
+
+# Reports (Word/PDF builders, their inputs and outputs): kept local, not published
+report/
+archive/reports/

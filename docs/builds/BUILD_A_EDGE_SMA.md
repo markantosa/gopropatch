@@ -1,6 +1,6 @@
 # Build A: edge-launch SMA
 
-Status: **built once** (first prototype: bare FR4 board, edge-launch SMA soldered to the patch, cling wrap against the housing) and bucket-tested with the camera in its housing; 2.4 GHz passed through filtered tap water at 5 cm depth. Superseded by [Build B](BUILD_B_DIRECT_SOLDER.md): the board did not lie flat on the camera's curves, and the SMA-to-SMA cable needed for this build was not available. Photos: report Figs 6 and 7 (`report/`).
+Status: **built once** (first prototype: bare FR4 board, edge-launch SMA soldered to the patch, cling wrap against the housing) and bucket-tested with the camera in its housing; 2.4 GHz passed through filtered tap water at 5 cm depth. Superseded by [Build B](BUILD_B_DIRECT_SOLDER.md): the board did not lie flat on the camera's curves, and the SMA-to-SMA cable needed for this build was not available. Photos: `docs/img/builds/v2_*`.
 
 ## Parts
 - FR4 board 21 x 26 mm, 1.6 mm, copper ground on one side, cut from an area with no holes and no milled channels (check with a multimeter that the copper is one connected piece).

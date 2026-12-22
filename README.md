@@ -71,7 +71,6 @@ touchstone/       one .s2p per simulated case
 logs/             solver logs
 plots/            result and model figures
 tools/windows-viewer/   live-preview app for the camera (Python, Qt, VLC)
-report/           make_report.py builds the Word report from archive/reports/ (output .docx/.pdf not tracked: embeds FCC images)
 gopro case measurements/   the author's photos of the housing
 archive/          superseded or invalid material, kept for the record (see archive/README.md)
 ```

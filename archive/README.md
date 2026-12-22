@@ -8,5 +8,4 @@ Material kept for the record that the current design does not depend on. Nothing
 | `invalid/` | Two invalid simulation runs (sliver mesh cells, dropped ground plane) | Kept as examples of failure; do not use the numbers |
 | `docs/` | `NEXT_STEPS.md`, `CONSTRAINTS_AND_CONSIDERATIONS.md` | Written before the build and for the housing configuration; stale |
 | `briefs/` | Original simulation briefs (CST and openEMS versions) and the Android viewer brief | Project history |
-| `reports/` | Earlier Word and PDF reports, their builder scripts, source photos | Describe the housing design and predate the pool test; the Word/PDF files embed FCC images so they are not published |
 | `field_test_originals/` | Original phone photos and viewer snapshots from the 2026-11-20 pool test | Copies with descriptive names are in `docs/img/builds/` |
