@@ -47,3 +47,11 @@ tools/windows-viewer/.pytest_cache/
 # Current report embeds the FCC figures (built by report/make_report.py)
 report/*.docx
 report/*.pdf
+
+# =====================================================================
+# LOCAL ONLY
+# =====================================================================
+# Local working files, backups and notes.
+personal/
+# Hand-over bundle (APK, exe, source zip, test data zip): large and for the author only.
+handover/

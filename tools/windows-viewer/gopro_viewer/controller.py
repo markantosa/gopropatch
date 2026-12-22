@@ -42,6 +42,13 @@ class UiState:
     link: LinkInfo = field(default_factory=LinkInfo)
     fps: int = 0
     dropped: int = 0
+    battery_pct: Optional[int] = None
+    battery_bars: Optional[int] = None
+    rec_local: bool = False                # copying the stream to a file on this PC
+    rec_file: str = ""
+    rec_since: float = 0.0                 # time.time() when Record was pressed
+    rec_camera: Optional[bool] = None      # camera says it is recording to its SD card (status 10); None = unknown
+    rec_note: str = ""                     # what went wrong, in plain words ("" = nothing)
 
 
 @dataclass
@@ -68,6 +75,8 @@ class PlayerLike(Protocol):
     def play(self, udp_port: int, latency_ms: int, extra: str = "") -> None: ...
     def stop(self) -> None: ...
     def stats(self) -> tuple[int, int]: ...   # (frames displayed, frames lost)
+    def start_recording(self, path: str) -> bool: ...
+    def stop_recording(self, restart: bool = True) -> str: ...
 
 
 class StreamController:
@@ -106,6 +115,29 @@ class StreamController:
 
         asyncio.run_coroutine_threadsafe(go(), self._loop)
 
+    def start_recording(self) -> None:
+        """Start the camera's own recording (SD card) and a copy of the stream on this PC."""
+        asyncio.run_coroutine_threadsafe(self._rec_start(), self._loop)
+
+    def stop_recording(self) -> None:
+        """Stop the local copy and the camera's recording."""
+        asyncio.run_coroutine_threadsafe(self._rec_stop(), self._loop)
+
+    def stop_camera_recording_blocking(self) -> bool:
+        """Used when the app closes or disconnects while the camera is still recording. True if the camera accepted it."""
+        try:
+            self._http.shutter_stop()
+            return True
+        except OSError:
+            return False
+
+    @staticmethod
+    def recordings_dir() -> str:
+        import os
+        d = os.path.join(os.path.expanduser("~"), "Videos", "GoProViewer")
+        os.makedirs(d, exist_ok=True)
+        return d
+
     def close(self) -> None:
         """Best effort release on exit."""
         try:
@@ -118,6 +150,66 @@ class StreamController:
     def _run_loop(self) -> None:
         asyncio.set_event_loop(self._loop)
         self._loop.run_forever()
+
+    async def _rec_start(self) -> None:
+        if self._ui.state != StreamState.LIVE or self._ui.rec_local:
+            return
+        import os
+        note = []
+        cam: Optional[bool] = None
+        try:
+            await asyncio.to_thread(self._http.shutter_start)
+            log("REC", "Camera shutter start sent")
+            cam = True
+        except OSError as e:
+            note.append(f"camera did not start recording ({e})")
+            log("REC", f"Camera shutter start failed: {e}")
+        path = os.path.join(self.recordings_dir(), time.strftime("rec_%Y%m%d_%H%M%S.ts"))
+        try:
+            ok = await asyncio.to_thread(self._player.start_recording, path)
+        except Exception as e:  # noqa: BLE001
+            ok = False
+            log("REC", f"Local recording failed: {e}")
+        if not ok:
+            note.append("PC copy did not start")
+        log("REC", f"Local recording {'to ' + path if ok else 'NOT started'}")
+        self._ui = replace(self._ui, rec_local=bool(ok), rec_file=path if ok else "", rec_since=time.time(),
+                           rec_camera=cam, rec_note="; ".join(note))
+        self._on_ui(self._ui)
+        if cam:
+            await asyncio.sleep(2.0)          # confirm from the camera's own status instead of trusting the command
+            await self._refresh_camera_status()
+
+    async def _rec_stop(self) -> None:
+        note = []
+        try:
+            await asyncio.to_thread(self._http.shutter_stop)
+            log("REC", "Camera shutter stop sent")
+        except OSError as e:
+            note.append(f"camera did not confirm stop ({e}); check the camera")
+            log("REC", f"Camera shutter stop failed: {e}")
+        last = await asyncio.to_thread(self._player.stop_recording)
+        log("REC", f"Local recording stopped: {last or '(none)'}")
+        self._ui = replace(self._ui, rec_local=False, rec_camera=False if not note else self._ui.rec_camera,
+                           rec_note="; ".join(note) or (f"Saved {last}" if last else ""))
+        self._on_ui(self._ui)
+
+    async def _refresh_camera_status(self) -> None:
+        try:
+            st = await asyncio.to_thread(self._http.status)
+        except (OSError, ValueError, AttributeError):
+            return
+        pct, bars = st.get("70"), st.get("2")
+        enc = st.get("10")
+        upd = {"battery_pct": int(pct) if pct is not None else None, "battery_bars": int(bars) if bars is not None else None}
+        if enc is not None:
+            upd["rec_camera"] = bool(enc)
+            if self._ui.rec_local and not enc:
+                upd["rec_note"] = "the camera is not recording to its SD card"
+            elif enc and self._ui.rec_note.startswith("the camera is not"):
+                upd["rec_note"] = ""
+        self._ui = replace(self._ui, **upd)
+        self._on_ui(self._ui)
 
     def _set(self, state: StreamState, detail: str = "") -> None:
         if self._ui.state != state or self._ui.detail != detail:
@@ -138,6 +230,10 @@ class StreamController:
             except BaseException:  # noqa: BLE001 - cancellation or a failure we already logged
                 pass
         try:
+            self._player.stop_recording(restart=False)   # close the PC copy; the camera's own recording is left alone
+        except Exception:
+            pass
+        try:
             self._player.stop()
         except Exception:
             pass
@@ -146,7 +242,8 @@ class StreamController:
         except Exception:
             pass
         await self._ble.close()
-        self._ui = UiState()
+        cam = self._ui.rec_camera
+        self._ui = UiState(rec_camera=cam)
         self._samples: list = []
         self._on_ui(self._ui)
 
@@ -216,6 +313,7 @@ class StreamController:
             asyncio.ensure_future(self._watchdog(s, on_live)),
             asyncio.ensure_future(self._link_log()),
             asyncio.ensure_future(self._probe(s.camera_ip)),
+            asyncio.ensure_future(self._battery()),
         ]
         try:
             done, _ = await asyncio.wait(tasks, return_when=asyncio.FIRST_EXCEPTION)
@@ -350,6 +448,12 @@ class StreamController:
             log("LINK", f"rssi={rssi} dBm signal={pct} rx={rxs} tx={txs} Mbps band={u.link.band} "
                         f"fps={sum(fps) / len(fps):.1f} (min {min(fps)}) dropped=+{max(0, lost - last_lost)} total={lost}")
             last_lost = lost
+
+    async def _battery(self) -> None:
+        """Read the camera battery every 10 s. A failed read is skipped; keep-alive handles a dead camera."""
+        while True:
+            await self._refresh_camera_status()
+            await asyncio.sleep(10.0)
 
     def mark(self, label: str = "mark") -> None:
         """Note an event (for example 'patch on') in the log and on the plot."""

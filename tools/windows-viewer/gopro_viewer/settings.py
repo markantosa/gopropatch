@@ -21,6 +21,8 @@ class Settings:
     extra_vlc: str = ""           # extra libVLC media options, e.g. ":no-audio :avcodec-fast" (experimental)
     manual_wifi: bool = False     # True: user joins the camera's Wi-Fi in Windows, no BLE
     show_stats: bool = True
+    flip_h: bool = False          # mirror the picture left-right
+    flip_v: bool = False          # turn the picture upside down
     ssid: str = ""
     password: str = ""
     ble_address: str = ""

@@ -35,6 +35,28 @@ class GoProHttp:
     def state(self) -> str:
         return self._get(self._url("state"), quiet=True)
 
+    def status(self) -> dict:
+        """The camera's status table. 70 = battery %, 2 = battery bars (4 = charging on some models), 10 = encoding (recording)."""
+        import json
+        return json.loads(self.state()).get("status", {})
+
+    def battery(self) -> tuple[int | None, int | None]:
+        st = self.status()
+        pct, bars = st.get("70"), st.get("2")
+        return (int(pct) if pct is not None else None, int(bars) if bars is not None else None)
+
+    def is_recording(self) -> bool | None:
+        """True while the camera is writing video to its SD card (status 10); None if the camera did not say."""
+        v = self.status().get("10")
+        return None if v is None else bool(v)
+
+    def shutter_start(self) -> str:
+        """Start recording on the camera's SD card (the camera must be in a video mode)."""
+        return self._get(self._url("shutter/start"))
+
+    def shutter_stop(self) -> str:
+        return self._get(self._url("shutter/stop"))
+
     def version(self) -> str:
         return self._get(f"http://{self.ip}:{self.port}/gopro/version")
 

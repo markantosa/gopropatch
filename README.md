@@ -38,7 +38,7 @@ Two ways to connect the coax: [Build A](docs/builds/BUILD_A_EDGE_SMA.md) (edge-l
 
 Waterproofing used in the test: putty at the cable exit, 5 layers of PTFE tape around the coupler, 2 layers of duct tape holding it on the camera. The camera needs no housing. Keep the gap between patch and camera dry: the simulation says a 0.5 mm water film costs about 9 dB.
 
-To view the stream on a laptop: [tools/windows-viewer/](tools/windows-viewer/README.md) (BLE wake, Wi-Fi join, live preview).
+To view the stream on a laptop: [tools/windows-viewer/](tools/windows-viewer/README.md) (BLE wake, Wi-Fi join, live preview, flip, record). The Android app has the same functions. Both can start/stop recording on the camera's SD card and keep a copy of the stream; the Record button is new (December 2026) and **not yet tested on the camera**.
 
 ## What the simulation says
 
